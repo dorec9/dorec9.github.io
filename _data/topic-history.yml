@@ -1,4 +1,8 @@
 planning-insight:
+  - slug: "requirements-traceability-acceptance-evidence"
+    date: "2026-12-01"
+    title: "요구사항 추적표 실무 — 목표·구현·검수 증거를 연결하는 법"
+    keywords: [요구사항추적, 수용기준, 검수, 변경관리, 양방향추적, IT기획]
   - slug: "disaster-recovery-rto-rpo-planning"
     date: "2026-11-24"
     title: "재해복구 계획 실무 — RTO·RPO를 비용과 복구 시험으로 연결하기"
