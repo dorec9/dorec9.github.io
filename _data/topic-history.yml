@@ -65,6 +65,10 @@ planning-insight:
     keywords: [RFP, 제안요청서, 요구사항정의, 벤더선정, 제안평가, 공공SW사업, IT기획]
 
 data-statistics:
+  - slug: "confidence-prediction-interval-mean-observation"
+    date: "2026-12-02"
+    title: "신뢰구간과 예측구간 — 평균과 개별 결과의 불확실성 구분하기"
+    keywords: [신뢰구간, 예측구간, 회귀분석, 불확실성, 표준오차, 통계해석]
   - slug: "multiple-testing-fwer-fdr-adjustment"
     date: "2026-11-25"
     title: "지표를 여러 개 검정할 때 — Bonferroni·Holm·FDR 보정 선택 기준"
