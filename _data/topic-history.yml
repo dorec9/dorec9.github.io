@@ -139,6 +139,10 @@ data-statistics:
     keywords: [인과추론, 준실험, 이중차분법, 성향점수매칭, 합성통제법, 데이터분석]
 
 trend-research:
+  - slug: "passkey-sync-device-change-account-recovery"
+    date: "2026-12-03"
+    title: "패스키 도입의 운영 기준 — 동기화·기기 교체·계정 복구"
+    keywords: [패스키, WebAuthn, 인증, 계정복구, 기기관리, IT기획]
   - slug: "post-quantum-crypto-inventory-vendor-readiness"
     date: "2026-11-26"
     title: "양자내성암호 전환 동향 — 암호 자산 조사와 공급사 준비도"
