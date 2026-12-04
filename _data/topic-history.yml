@@ -201,6 +201,10 @@ trend-research:
     keywords: [SaaS과금, 아웃컴기반과금, 컨섬션기반과금, AI에이전트, Gartner, SaaS거버넌스]
 
 business-economy:
+  - slug: "retail-media-roas-incremental-sales-profit"
+    date: "2026-12-04"
+    title: "리테일 미디어 성과 읽기 — ROAS·증분 매출·이익을 나누는 기준"
+    keywords: [리테일미디어, ROAS, 증분매출, iROAS, 공헌이익, 광고예산]
   - slug: "semiconductor-cycle-sales-inventory-capex"
     date: "2026-11-27"
     title: "반도체 경기 읽기 — 매출·재고·설비투자를 함께 보는 기준"
