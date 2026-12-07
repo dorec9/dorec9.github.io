@@ -271,6 +271,12 @@ business-economy:
     keywords: ["M&A", "밸류에이션", "EV/EBITDA", "DCF", "기업가치평가", "기업금융"]
 
 project-retrospect:
+  - slug: "seedagent-walk-forward-benchmark-retrospect"
+    date: "2026-12-07"
+    title: "주식 예측 모델을 수익률 하나로 평가하지 않는 법 — SeedAgent의 검증 설계"
+    repo: "dorec9/seedagent"
+    sha: "aa328c6b8af3402451a6f937a0f543938877ee42"
+    keywords: [SeedAgent, 시계열검증, 백테스트, 벤치마크, 데이터누수]
   - slug: "data-factory-payment-boundary-validation"
     date: "2026-11-23"
     title: "Data-Factory 결제 검증을 고친 과정 — 1센트 경계와 34개 회귀 검사"
