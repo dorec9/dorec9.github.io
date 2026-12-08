@@ -1,4 +1,8 @@
 planning-insight:
+  - slug: "slo-error-budget-change-decisions"
+    date: "2026-12-08"
+    title: "SLO와 에러 버짓 실무 — 서비스 목표를 변경 의사결정에 연결하기"
+    keywords: [SLO, SLI, SLA, 에러버짓, 서비스신뢰성, IT기획]
   - slug: "requirements-traceability-acceptance-evidence"
     date: "2026-12-01"
     title: "요구사항 추적표 실무 — 목표·구현·검수 증거를 연결하는 법"
