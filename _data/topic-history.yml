@@ -143,6 +143,10 @@ data-statistics:
     keywords: [인과추론, 준실험, 이중차분법, 성향점수매칭, 합성통제법, 데이터분석]
 
 trend-research:
+  - slug: "confidential-computing-attestation-key-release"
+    date: "2026-12-10"
+    title: "기밀컴퓨팅 도입 판단 — 메모리 보호·원격 증명·키 해제의 경계"
+    keywords: [기밀컴퓨팅, TEE, 원격증명, 메모리암호화, 키관리, IT기획]
   - slug: "passkey-sync-device-change-account-recovery"
     date: "2026-12-03"
     title: "패스키 도입의 운영 기준 — 동기화·기기 교체·계정 복구"
