@@ -73,6 +73,10 @@ planning-insight:
     keywords: [RFP, 제안요청서, 요구사항정의, 벤더선정, 제안평가, 공공SW사업, IT기획]
 
 data-statistics:
+  - slug: "probability-calibration-curve-brier-score"
+    date: "2026-12-16"
+    title: "분류 모델의 예측확률 점검 — 보정곡선과 Brier 점수를 함께 읽기"
+    keywords: [확률보정, 보정곡선, Brier점수, 분류모델, 모델평가, 데이터분석]
   - slug: "confidence-prediction-interval-mean-observation"
     date: "2026-12-02"
     title: "신뢰구간과 예측구간 — 평균과 개별 결과의 불확실성 구분하기"
