@@ -151,6 +151,10 @@ data-statistics:
     keywords: [인과추론, 준실험, 이중차분법, 성향점수매칭, 합성통제법, 데이터분석]
 
 trend-research:
+  - slug: "software-supply-chain-sbom-signature-provenance"
+    date: "2026-12-17"
+    title: "소프트웨어 공급망 검토 — SBOM·서명·빌드 출처를 함께 읽는 기준"
+    keywords: [소프트웨어공급망, SBOM, 전자서명, SLSA, 빌드출처, IT기획]
   - slug: "confidential-computing-attestation-key-release"
     date: "2026-12-10"
     title: "기밀컴퓨팅 도입 판단 — 메모리 보호·원격 증명·키 해제의 경계"
