@@ -221,6 +221,10 @@ trend-research:
     keywords: [SaaS과금, 아웃컴기반과금, 컨섬션기반과금, AI에이전트, Gartner, SaaS거버넌스]
 
 business-economy:
+  - slug: "revenue-growth-price-volume-product-mix"
+    date: "2026-12-18"
+    title: "매출 성장률 읽기 — 가격·판매량·제품 믹스를 나누는 기준"
+    keywords: [매출분석, 가격효과, 판매량, 제품믹스, 유기적성장, 경영분석]
   - slug: "interest-rate-debt-repricing-refinancing-coverage"
     date: "2026-12-11"
     title: "금리와 차입구조 읽기 — 재조정·차환·이자보상배율을 나누는 기준"
