@@ -1,4 +1,5 @@
 ---
+published: false
 title: "LangGraph로 AI 면접 시뮬레이터를 만든 과정 — 설계 판단과 실패 기록"
 date: 2026-04-02
 categories: project-retrospect

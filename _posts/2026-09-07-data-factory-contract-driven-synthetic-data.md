@@ -1,4 +1,5 @@
 ---
+published: false
 title: "Data-Factory를 만든 과정 — 합성데이터 생성을 계약·실행·검증으로 분리한 설계"
 date: 2026-09-07
 categories: project-retrospect

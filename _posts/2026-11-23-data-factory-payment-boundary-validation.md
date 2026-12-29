@@ -1,4 +1,5 @@
 ---
+published: false
 title: "Data-Factory 결제 검증을 고친 과정 — 1센트 경계와 34개 회귀 검사"
 date: 2026-11-23
 categories: project-retrospect

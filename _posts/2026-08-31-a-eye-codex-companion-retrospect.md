@@ -1,4 +1,5 @@
 ---
+published: false
 title: "A_eye를 만든 과정 — Codex 기록과 실시간 작업을 한 화면에 묶는 설계"
 date: 2026-08-31
 categories: project-retrospect

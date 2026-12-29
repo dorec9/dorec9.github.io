@@ -1,4 +1,5 @@
 ---
+published: false
 title: "Codex 작업 기록을 읽는 데스크톱 앱 A_eye — 세션 파싱과 실시간 관제의 경계"
 date: 2026-11-16
 categories: project-retrospect

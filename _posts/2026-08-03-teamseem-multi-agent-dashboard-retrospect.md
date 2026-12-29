@@ -1,4 +1,5 @@
 ---
+published: false
 title: "멀티 에이전트 관제 대시보드 TeamSeem을 만든 과정 — 훅 아키텍처 갈아엎기와 다이어그램 정보 밀도 시행착오"
 date: 2026-08-03
 categories: project-retrospect
