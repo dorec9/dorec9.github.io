@@ -1,0 +1,35 @@
+---
+layout: default
+---
+<div id="main" role="main">
+  <article class="page" itemscope itemtype="https://schema.org/Article">
+    <div class="page__inner-wrap">
+      <header>
+        <h1 id="page-title" class="page__title" itemprop="headline">{{ page.title | escape }}</h1>
+        {% include page__meta.html %}
+        {% if page.excerpt %}<p class="lab-summary">{{ page.excerpt | strip_html | escape }}</p>{% endif %}
+      </header>
+      <section class="page__content" itemprop="articleBody">
+        {% if page.toc %}
+          <button class="lab-toc-toggle" type="button" aria-controls="lab-toc" aria-expanded="false">목차</button>
+          <aside id="lab-toc" class="sidebar__right sticky">
+            <nav class="toc" aria-label="목차">
+              <header><h2 class="nav__title">목차</h2></header>
+              {% include toc.html sanitize=true html=content h_min=2 h_max=6 class="toc__menu" skip_no_ids=true %}
+            </nav>
+          </aside>
+        {% endif %}
+        <div class="lab-body">{{ content }}</div>
+      </section>
+      <footer class="page__meta">
+        {% include page__taxonomy.html %}
+        <a class="lab-author" href="{{ '/about/' | relative_url }}">이도현 소개</a>
+      </footer>
+      {% include post_pagination.html %}
+    </div>
+  </article>
+  {% if page.related %}
+    {% assign related = site.related_posts | default: site.posts %}
+    {% include page__related.html posts=related %}
+  {% endif %}
+</div>

@@ -1,4 +1,25 @@
 ---
-layout: home
-author_profile: true
+layout: default
+author_profile: false
 ---
+<div id="main" class="journal-home page__content" role="main">
+  {% if paginator.page == 1 %}
+    {% include lab-home.html %}
+  {% endif %}
+  <section class="journal-list" aria-labelledby="recent-title">
+    {% if paginator.page == 1 %}<h2 id="recent-title">최신 글</h2>{% else %}<h1 id="recent-title">글 목록</h1>{% endif %}
+    {% for post in paginator.posts %}
+      {% assign category_path = post.categories.first | prepend: '/categories/' | append: '/' %}
+      {% assign category = site.data.navigation.main | where: 'url', category_path | first %}
+      <div class="journal-entry">
+        {% if category %}
+          <a class="journal-topic" href="{{ category.url | relative_url }}">{{ category.title }}</a>
+        {% endif %}
+        {% include archive-single.html type="list" %}
+      </div>
+    {% else %}
+      <p>아직 발행된 글이 없습니다.</p>
+    {% endfor %}
+    {% include paginator.html %}
+  </section>
+</div>

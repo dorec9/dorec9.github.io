@@ -1,6 +1,6 @@
 # Site Settings
-title: "이도현 | 기획자의 기술 블로그"
-subtitle: "경영기획·IT기획 실무 인사이트"
+title: "이도현의 기획 실험실"
+subtitle: "데이터로 판단하고, AI로 일하는 방식을 설계합니다."
 name: "이도현"
 description: "경영기획/IT기획 직무 관점의 기술 블로그. 프로젝트 회고, 데이터 분석, 업계 트렌드를 실무자 시점으로 기록합니다."
 url: "https://dorec9.github.io"
@@ -36,6 +36,7 @@ search_full_content: true
 
 # Reading
 words_per_minute: 200
+date_format: "%Y.%m.%d"
 
 # Pagination
 paginate: 10
@@ -47,8 +48,8 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: single
-      author_profile: true
+      layout: lab-post
+      author_profile: false
       read_time: true
       comments: false
       share: false
@@ -95,3 +96,5 @@ exclude:
   - CLAUDE.md
   - README.md
   - JOURNEY.md
+  - docs/design
+  - scripts

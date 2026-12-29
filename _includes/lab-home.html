@@ -1,0 +1,42 @@
+{% assign featured = site.posts.first %}
+{% assign question = nil %}
+{% for post in site.posts %}
+  {% assign match = site.data.questions | where: "path", post.url | first %}
+  {% if match.question %}
+    {% assign featured = post %}
+    {% assign question = match.question %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+<div class="lab-hero">
+  {% if featured %}
+    <section class="lab-question">
+      <h1>{{ question | default: featured.title | escape }}</h1>
+      <p>{{ featured.excerpt | strip_html | escape }}</p>
+      <a href="{{ featured.url | relative_url }}" data-featured>글 읽기 <span aria-hidden="true">→</span></a>
+    </section>
+  {% endif %}
+  {% include conveyor.html %}
+</div>
+
+<section class="work-guide journal-list" aria-labelledby="work-heading">
+  <h2 id="work-heading">지금 어떤 일을 하고 있나요?</h2>
+  <div class="work-options">
+    {% for situation in site.data.work_situations %}
+      {% assign articles = site.categories[situation.category] %}
+      {% if articles.size > 0 %}
+        <details name="work-guide">
+          <summary>{{ situation.title | escape }}</summary>
+          <div class="work-articles">
+            {% for article in articles limit: 3 %}
+              <a href="{{ article.url | relative_url }}">
+                <strong>{{ article.title | escape }}</strong>
+                <span>{{ article.excerpt | strip_html | escape }}</span>
+              </a>
+            {% endfor %}
+          </div>
+        </details>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,13 @@
+{% assign posts = include.posts | where_exp: "post", "post.hidden != true" %}
+<section class="page__related" aria-labelledby="related-heading">
+  <h2 class="page__related-title" id="related-heading">관련 글</h2>
+  <div class="grid__wrapper">
+    {% assign shown = 0 %}
+    {% for post in posts %}
+      {% if post.id == page.id %}{% continue %}{% endif %}
+      {% include archive-single.html type="grid" %}
+      {% assign shown = shown | plus: 1 %}
+      {% if shown == 4 %}{% break %}{% endif %}
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,16 @@
+---
+layout: null
+---
+[
+{% for post in site.posts %}
+  {% assign category_path = post.categories.first | prepend: '/categories/' | append: '/' %}
+  {% assign topic = site.data.navigation.main | where: "url", category_path | first %}
+  {
+    "title": {{ post.title | jsonify }},
+    "topic": {{ topic.title | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "summary": {{ post.excerpt | strip_html | jsonify }},
+    "body": {{ post.content | strip_html | normalize_whitespace | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]
