@@ -1,4 +1,5 @@
 ---
+published: false
 title: "PPT를 강의 영상으로 바꾸는 AI 에이전트를 만든 과정 — LangGraph 선형 파이프라인과 설계 판단"
 date: 2026-04-03
 categories: project-retrospect
