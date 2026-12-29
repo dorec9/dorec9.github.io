@@ -73,7 +73,7 @@ planning-insight:
     keywords: [경영계획수립, TopDown, BottomUp, RollingForecast, FPA, 경영기획]
   - slug: "rfp-writing-vendor-evaluation-framework"
     date: "2026-08-25"
-    title: "IT 사업 RFP 작성과 벤더 선정 실무 — 요구사항 상세화부터 100점 배점 설계까지"
+    title: "IT 사업 제안요청서(RFP) 작성과 공급사 선정 — 요구사항부터 평가표까지"
     keywords: [RFP, 제안요청서, 요구사항정의, 벤더선정, 제안평가, 공공SW사업, IT기획]
 
 data-statistics:
@@ -189,7 +189,7 @@ trend-research:
     keywords: [온디바이스AI, NPU, AI보안, 단말관리, 로컬추론, 데이터보관]
   - slug: "agentic-ai-enterprise-adoption-2026"
     date: "2026-04-02"
-    title: "2026 에이전틱 AI 기업 도입 현황 — 80%가 도입했지만 40%는 실패한다"
+    title: "에이전틱 AI 기업 도입 — 실험에서 실제 업무로 넘어가는 기준"
     keywords: [에이전틱AI, AI에이전트, 멀티에이전트, 기업도입, AI거버넌스]
   - slug: "lowcode-nocode-adoption-governance"
     date: "2026-04-03"
@@ -221,7 +221,7 @@ trend-research:
     keywords: [MLOps, LLMOps, AgentOps, AI에이전트, Gartner, AI관측성]
   - slug: "saas-pricing-model-shift-outcome-based-ai-agents"
     date: "2026-08-20"
-    title: "2026 SaaS 과금 모델 전환 — 시트 기반에서 아웃컴 기반으로, AI 에이전트가 바꾸는 가격 구조"
+    title: "2026 SaaS 과금 모델 — 사용자 수·사용량·성과 기준으로 AI 계약 비교하기"
     keywords: [SaaS과금, 아웃컴기반과금, 컨섬션기반과금, AI에이전트, Gartner, SaaS거버넌스]
 
 business-economy:
@@ -287,7 +287,7 @@ business-economy:
     keywords: [재무제표, 손익계산서, 재무상태표, 현금흐름표, 재무비율, 경영기획]
   - slug: "korea-startup-ecosystem-fund-ipo-flip-2026"
     date: "2026-07-31"
-    title: "2026 한국 스타트업 생태계 구조 변화 — 국민성장펀드 200조, IPO 회복, 미국 플립까지"
+    title: "2026 한국 스타트업 자금 조달과 회수 — 국민성장펀드·코스닥 IPO·미국 플립"
     keywords: [스타트업생태계, 국민성장펀드, IPO, 벤처회수시장, 플립, 경영분석]
   - slug: "contribution-margin-breakeven-operating-leverage"
     date: "2026-08-07"
@@ -299,7 +299,7 @@ business-economy:
     keywords: [환율민감도, 환헤지, 순노출, 환산손익, 수출기업, 경영분석]
   - slug: "ma-valuation-ev-ebitda-dcf-multiple"
     date: "2026-08-21"
-    title: "M&A 밸류에이션 기초 — EV/EBITDA 11.6배와 7.2배, 배수를 가르는 건 업종이 아니다"
+    title: "M&A 기업가치 평가 — EV/EBITDA 배수와 DCF 결과가 다른 이유"
     keywords: ["M&A", "밸류에이션", "EV/EBITDA", "DCF", "기업가치평가", "기업금융"]
 
 project-retrospect:
@@ -377,11 +377,11 @@ project-retrospect:
 harness-engineering:
   - slug: "ubuntu-ai-coding-environment-setup"
     date: "2026-04-02"
-    title: "Ubuntu 24.04에서 AI 코딩 환경 구축하기"
+    title: "Ubuntu 24.04에서 AI 코딩 환경 구축하기 — Ghostty + tmux + Claude Code"
   - slug: "claude-code-blog-harness-setup"
     date: "2026-04-02"
     title: "Claude Code 하네스로 블로그 자동화 시스템 구축한 과정"
   - slug: "blog-automation-github-actions-migration"
     date: "2026-07-29"
-    title: "컴퓨터를 꺼야 멈추던 자동 발행, GitHub Actions로 부활시킨 과정"
+    title: "컴퓨터를 끄면 멈추던 블로그 자동 발행을 GitHub Actions로 옮긴 과정"
     keywords: [GitHub-Actions, cron, claude-code-action, OAuth, 자동발행, CI/CD, 윈도우이전]

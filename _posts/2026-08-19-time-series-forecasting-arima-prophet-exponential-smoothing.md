@@ -1,66 +1,52 @@
 ---
 title: "시계열 예측 실무 — 지수평활·ARIMA·Prophet 방법 선택 기준과 정확도 비교"
 date: 2026-08-19
-categories: [data-statistics]
+categories: data-statistics
 tags: [시계열예측, ARIMA, Prophet, 지수평활, M4경진대회, 데이터분석]
-excerpt: "같은 소매 매출 데이터에 ARIMA와 Prophet을 각각 돌리면 RMSE가 6배 넘게 벌어진다"
+excerpt: "지수평활·ARIMA·Prophet을 같은 기간과 오차 지표로 비교하고, 재고 계획에 맞는 예측 방법을 고른다."
 ---
 
-소매 매출 예측 연구 하나를 보자. 같은 데이터에 ARIMA를 돌리면 RMSE 1.10, Prophet을 돌리면 RMSE 6.97이 나온다([arXiv:2203.06848](https://arxiv.org/pdf/2203.06848), 2022년 기준). 오차가 6배 넘게 벌어진다. 그런데 다른 연구에서는 정반대다. 항당뇨제 수요 예측에서는 Prophet의 MAE가 0.74, ARIMA는 3.02다([ResearchGate](https://www.researchgate.net/publication/385157901_Comparative_Analysis_of_ARIMA_SARIMA_and_Prophet_Model_in_Forecasting), 2024년 기준). 방법 선택이 결과를 뒤집는다. 데이터 특성을 모르고 도구부터 고르면 예측이 틀린다.
+다음 달 주문량을 예측하려고 지수평활, ARIMA, Prophet을 시험했다. 오차가 가장 작은 모델을 고르기 전에 한 가지를 더 확인한다. 작년 같은 달의 주문량을 그대로 쓰는 방법보다 나은가?
 
----
+## 먼저 예측할 기간과 기준을 정한다
 
-## 방법별 특성
+발주 후 입고까지 두 달이 걸리면 다음 달만 잘 맞히는 모델로는 부족하다. 두 달 뒤 주문량까지 같은 조건에서 비교해야 한다.
 
-### 지수평활(Exponential Smoothing)
+월별 주문량에 계절성이 있다면 작년 같은 달의 값을 기준 예측으로 쓴다. 계절성이 약하다면 직전 달의 실적을 그대로 쓰는 방법부터 비교한다. ([시계열 예측과 정확도 측정](https://otexts.com/fpp3/toolbox.html))
 
-수준(level)·추세(trend)·계절성(seasonal) 세 요소를 직접 모델링한다. 최근 값에 더 큰 가중치를 주는 방식이라 해석이 쉽다. Holt-Winters 확장판은 추세와 계절성을 동시에 반영해, 뚜렷한 단일 계절 주기를 가진 데이터(월별 소매 매출, 전력 수요, 분기 실적)에 강건하다([Forecasting: Principles and Practice](https://otexts.com/fppkr/data-methods.html)).
+## 세 가지 방법은 무엇을 다르게 보나
 
-### ARIMA
+| 방법 | 주로 보는 패턴 | 먼저 확인할 항목 |
+|---|---|---|
+| 지수평활 | 수준·추세·계절성 | 반복 주기와 최근 변화 |
+| ARIMA | 과거 값과 오차의 관계 | 차분 후 시계열의 안정성 |
+| Prophet | 추세·계절성·휴일 효과 | 행사와 휴일 날짜 |
 
-자기회귀(AR)·차분(I)·이동평균(MA) 세 항으로 시계열의 자기상관 구조를 표현한다([Forecasting: Principles and Practice — ARIMA 모델](https://otexts.com/fppkr/arima.html)). 데이터가 정상성(statistically stationary, 평균과 분산이 시간에 따라 일정한 성질)을 가져야 제대로 작동한다. 계절성이 없거나 단일한 시계열의 베이스라인으로 흔히 쓴다.
+**지수평활**은 최근 관측값에 더 큰 가중치를 둔다. 추세와 계절성이 함께 나타날 때는 Holt–Winters 방식도 검토한다. ([지수평활 설명](https://otexts.com/fpp3/exponential-smoothing.html))
 
-### Prophet
+**ARIMA**는 과거 값과 예측 오차가 현재 값에 어떻게 연결되는지 모델링한다. 추세가 강한 자료는 연속한 두 시점의 차이를 구하는 차분으로 안정적인 패턴을 찾는다. 계절성도 별도 항으로 반영할 수 있다. ([ARIMA 설명](https://otexts.com/fpp3/arima.html))
 
-Meta가 2017년 공개한 라이브러리로, 시계열을 "성장 추세 + 계절성 + 휴일 효과 + 오차"로 분해하는 가법 모델이다. 통계 전문 지식이 부족해도 파라미터 조정이 직관적이라, 다중 계절 주기와 휴일 효과가 큰 데이터에 적합하도록 설계됐다([AWS Forecast — Prophet](https://docs.aws.amazon.com/ko_kr/forecast/latest/dg/aws-forecast-recipe-prophet.html), [Google Cloud Vertex AI](https://docs.cloud.google.com/vertex-ai/docs/tabular-data/forecasting-prophet?hl=ko)).
+**Prophet**은 추세와 반복 패턴, 휴일 효과를 나눠 표현한다. 명절이 매년 다른 날짜에 돌아오는 경우 실제 행사 일정을 입력할 수 있다. 미래에 알 수 없는 행사 정보까지 넣으면 실무에서 같은 성능을 기대하기 어렵다. ([Prophet 휴일 및 계절성 설정](https://facebook.github.io/prophet/docs/seasonality%2C_holiday_effects%2C_and_regressors))
 
-![AWS Forecast 공식 문서의 Prophet 알고리즘 설명 — 다중 계절성, 결측치·이상치, 비선형 성장 추세가 있는 데이터에 적합하다고 명시](/assets/images/2026-08-19-time-series-forecasting-arima-prophet-exponential-smoothing-source.png)
-*출처: [AWS Forecast — Prophet Algorithm](https://docs.aws.amazon.com/forecast/latest/dg/aws-forecast-recipe-prophet.html) — 2026-08-19 캡처*
+## 같은 기간으로 오차를 비교한다
 
----
+아래는 월별 주문량을 세 달 동안 예측한 가상 사례다. 실제 주문량은 순서대로 100개, 120개, 80개였다.
 
-## 정확도 비교 — 사례마다 다르다
+| 방법 | 첫 달 | 둘째 달 | 셋째 달 | 평균 절대 오차 |
+|---|---:|---:|---:|---:|
+| 기준 예측 | 90 | 100 | 90 | 13.3개 |
+| 지수평활 | 100 | 110 | 90 | 6.7개 |
+| ARIMA | 105 | 115 | 85 | 5개 |
+| Prophet | 100 | 120 | 65 | 5개 |
 
-| 예측 대상 | 지표 | ARIMA | Prophet | 출처 |
-|-----------|------|-------|---------|------|
-| 개인소비지출(PCE) | RMSE | 24.38 | 37.45 | [SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5206738), 2025년 기준 |
-| 개인소비지출(PCE) | MAPE | 0.37% | 0.99% | 위와 동일 |
-| 소매 매출 | RMSE | 1.10 | 6.97 | [arXiv:2203.06848](https://arxiv.org/pdf/2203.06848), 2022년 기준 |
-| 항당뇨제 수요 | MAE | 3.02 | 0.74 | [ResearchGate](https://www.researchgate.net/publication/385157901_Comparative_Analysis_of_ARIMA_SARIMA_and_Prophet_Model_in_Forecasting), 2024년 기준 |
-| 항당뇨제 수요 | 결정계수(R²) | 0.68 | 0.94 | 위와 동일 |
+평균 절대 오차(MAE)는 매달 예측과 실제 값의 차이를 절댓값으로 바꿔 평균한 값이다. ARIMA와 Prophet은 평균이 같지만 Prophet은 마지막 달에 15개를 적게 예측했다.
 
-세 건 중 두 건은 ARIMA가, 한 건은 Prophet이 앞선다. 어느 한쪽이 항상 우월하다는 근거는 없다. Prophet은 결측치·이상치·급격한 추세 변화에 강건하게 설계됐다. ARIMA는 정상화·차수 결정 같은 튜닝이 제대로 됐을 때 더 높은 정확도를 낸다. 이탈리아 도매 식품가격 예측 연구에서도 Prophet은 빠르고 쓰기 쉬운 대신 정확도가 상대적으로 낮았다([MDPI](https://www.mdpi.com/2571-9394/3/3/40), 2021년 기준). 결국 데이터의 변동성·계절성·노이즈·결측치 패턴이 우열을 가른다.
+큰 오차를 더 무겁게 보려면 오차를 제곱해 평균한 뒤 제곱근을 구하는 RMSE도 확인한다. 이 예시에서 ARIMA는 5개, Prophet은 약 8.7개다. 품절 비용이 크다면 과소 예측이 집중된 시기도 살핀다.
 
----
+## 미래 정보를 섞지 않는 검증
 
-## M4 경진대회가 남긴 시사점
+나는 첫 12개월로 학습해 다음 두 달을 예측한 뒤, 기준 시점을 한 달씩 옮겨 같은 과정을 반복한다. 각 시점에는 그때까지 확인할 수 있었던 자료만 쓴다.
 
-국제 시계열 예측 경진대회 M4에서 가장 정확했던 17개 기법 중 12개는 통계적 방법의 결합이었다. 순수 ML·신경망 단일 모델 6개 중 결합 벤치마크를 넘어선 것은 하나도 없었고, 가장 단순한 나이브(Naive2) 벤치마크를 넘어선 것도 1개뿐이었다([The M4 Competition — ScienceDirect](https://www.sciencedirect.com/science/article/abs/pii/S0169207018300785), 2018년 기준).
+주문이 없었던 날과 집계가 누락된 날도 구분한다. 누락을 0으로 채우면 예측이 실제보다 낮아질 수 있다.
 
-우승 기법은 통계와 ML을 결합한 하이브리드(ES-RNN)였다. 결합 벤치마크 대비 sMAPE(대칭 평균 절대 백분율 오차)를 약 10% 개선했다([Uber Engineering Blog](https://www.uber.com/us/en/blog/m4-forecasting-competition/), 2018년 기준). 순수 딥러닝이 통계 기법을 무조건 이긴다는 주장은 근거가 약하다는 지적도 나온다. M3 경진대회 1,045개 시계열을 재분석한 연구에서, 유명 ML 기법들의 표본 외 정확도는 통계 기법에 못 미쳤고 연산 비용은 더 컸다([PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC5870978/), 2018년 기준). 실무에서 신모델 도입을 검토할 때는 단순 벤치마크(나이브, 계절 나이브) 대비 개선폭부터 확인해야 한다는 뜻이다.
-
----
-
-## 방법 선택 체크리스트
-
-1. 계절 주기가 하나이고 뚜렷한가 → 지수평활(Holt-Winters)부터 시도한다
-2. 데이터가 정상성에 가깝고 계절성이 약한가 → ARIMA를 베이스라인으로 쓴다
-3. 계절 주기가 여러 개이거나 휴일·이벤트 효과가 큰가 → Prophet을 검토한다
-4. 결측치·이상치가 잦고 튜닝에 쓸 시간이 부족한가 → Prophet이 상대적으로 안전하다
-5. 정확도가 핵심 의사결정에 직결되는가 → 단일 모델 대신 통계+ML 결합을 검토하고, 나이브 벤치마크 대비 개선폭으로 검증한다
-
----
-
-## 정리
-
-시계열 예측은 방법 자체보다 데이터 특성 파악이 먼저다. 계절 주기 수, 정상성 여부, 휴일 효과 크기를 먼저 확인하고 그다음 방법을 고르면 튜닝 시간을 줄일 수 있다. 어떤 방법을 쓰든 나이브 벤치마크 대비 개선폭을 함께 보고해야 실제로 쓸모 있는 모델인지 판단할 수 있다.
+마지막에는 기준 예측보다 오차가 얼마나 줄었는지와 재고 비용이 어떻게 바뀌는지 함께 본다. 복잡한 모델을 유지할 만큼 개선됐는지 판단할 수 있다.

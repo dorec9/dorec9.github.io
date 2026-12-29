@@ -6,44 +6,28 @@ tags: [Claude-Code, 하네스엔지니어링, 블로그자동화, Skills, Hooks,
 excerpt: "규칙 4개, 스킬 7개, 에이전트 2개, 훅 2개, cron 자동 발행까지 — 블로그 품질 관리 파이프라인을 만들고 확장한 과정을 정리했다."
 ---
 
+이 글은 2026년 4월에 Claude Code로 블로그를 운영한 기록이다. 이후 정기 발행은 Codex 클라우드 예약 작업으로 옮겼다. 현재 운영 방식은 [블로그 저장소 안내](https://github.com/dorec9/dorec9.github.io#readme)에 정리했다.
+
 ## 왜 이 하네스를 만들었나
 
 취업용 기술 블로그를 운영하기로 했다. 경영기획/IT기획 직무 타겟이라 글의 톤과 근거가 중요하다. 그런데 AI에게 "글 써줘"만 하면 과장 표현이 나온다. 출처 없는 주장도 섞인다. 그래서 규칙 기반으로 품질을 통제하는 하네스를 설계했다.
 
-하네스 엔지니어링은 AI 에이전트의 환경·규칙·도구를 설정해서 출력 품질을 높이는 방법론이다([NxCode 가이드](https://www.nxcode.io/resources/news/what-is-harness-engineering-complete-guide-2026)). Claude Code는 CLAUDE.md, Skills, Hooks, Agents 4가지 메커니즘을 제공한다([공식 문서](https://code.claude.com/docs/en/how-claude-code-works)).
+여기서 하네스는 AI가 글을 쓰고 검토할 때 따르는 규칙과 도구의 묶음이다. Claude Code의 작업 지침, 스킬, 훅, 에이전트를 조합했다. ([Claude Code 작동 방식](https://code.claude.com/docs/en/how-claude-code-works))
 
 ---
 
 ## 전체 구조
 
-설계한 하네스의 초기 구조(2026-04-02 기준)는 이렇다. 이후 확장 내용은 하단 업데이트 섹션을 참고한다.
-
-```
-.claude/
-├── settings.json          # 권한 + 훅
-├── rules/                 # 품질 규칙 3개
-│   ├── tone.md            # 톤앤매너
-│   ├── blacklist.md       # 금지 표현
-│   └── source-policy.md   # 소스 신뢰도
-├── skills/                # 슬래시 커맨드 4개
-│   ├── write-post/
-│   ├── review-post/
-│   ├── research/
-│   └── publish/
-├── agents/                # 전문 에이전트 2개
-│   ├── writer.md
-│   └── reviewer.md
-└── hooks/
-    └── check-frontmatter.sh  # 자동 검증 스크립트
-```
-
-구성 요소는 총 11개 파일이다. 각각의 역할을 설명한다.
-
----
+| 역할 | 4월 2일 | 4월 6일 |
+|---|---|---|
+| 작성 규칙 | 3개 | 4개 |
+| 작업 스킬 | 4개 | 7개 |
+| 작성·검토 에이전트 | 2개 | 2개 |
+| 발행 이력 등 데이터 파일 | 없음 | 3개 |
 
 ## 1. 규칙 파일 — 품질의 기준선
 
-`.claude/rules/` 디렉토리에 3개 규칙 파일을 만들었다. Claude Code는 이 디렉토리의 마크다운을 자동으로 읽는다. 모든 작업에 적용된다.
+`.claude/rules/` 디렉토리에 3개 규칙 파일을 만들었다. Claude Code는 이 디렉토리의 마크다운을 자동으로 읽는다. 파일별 적용 범위는 규칙의 경로 설정에 따라 달라진다.
 
 ### tone.md — 문체 통제
 
@@ -60,9 +44,9 @@ excerpt: "규칙 4개, 스킬 7개, 에이전트 2개, 훅 2개, cron 자동 발
 
 AI가 자주 쓰는 표현을 명시적으로 차단했다. 2가지 유형으로 나눈다.
 
-**과장 수식어 7개** (사용 불가): "혁신적인", "획기적인", "놀라운", "강력한", "완벽한", "최적의", "궁극적인"
+**과장 수식어** 근거 없이 제품이나 성과를 칭찬하는 표현 7개를 금지했다.
 
-**빈 수식어** (수치로 대체 필수): "다양한" → 구체적 개수, "효과적인" → 지표와 수치, "빠르게" → 소요 시간 명시
+**빈 수식어** 처리 속도를 강조할 때는 실제 소요 시간을 적도록 했다.
 
 원칙은 하나다. 수식어를 빼도 문장이 성립하면 빼라.
 
@@ -90,7 +74,7 @@ AI가 자주 쓰는 표현을 명시적으로 차단했다. 2가지 유형으로
 컨텍스트: fork (별도 컨텍스트에서 실행)
 ```
 
-fork 컨텍스트로 설정한 이유가 있다. 리서치는 검색 결과가 많아서 메인 대화의 컨텍스트를 오염시킨다. 별도 컨텍스트에서 실행하면 메인 대화 창에는 정리된 결과만 남는다.
+검색 결과가 길어져 별도 대화에서 자료를 모으고 요약만 본문 작성에 전달했다.
 
 ### /write-post — 글 작성
 
@@ -139,54 +123,16 @@ writer와 reviewer를 분리한 이유는 검증의 독립성 때문이다. 글�
 
 ## 4. 훅 — 자동 안전장치
 
-settings.json에 2개 훅을 설정했다.
+훅은 특정 시점에 자동으로 실행하는 명령이다. 저장 후와 응답 종료 시점에 각각 검사하도록 설정했다. ([훅 동작 방식](https://code.claude.com/docs/en/hooks))
 
-### PostToolUse 훅 — front matter 검증
+| 시점 | 검사 | 실패 시 동작 |
+|---|---|---|
+| 글 저장 직후 | 제목과 날짜를 담는 YAML 영역 확인 | 누락 경고 |
+| 응답 종료 시도 | Jekyll 사이트 빌드 | 오류를 전달하고 수정 요청 |
 
-```json
-{
-  "matcher": "Edit|Write",
-  "hooks": [{
-    "type": "command",
-    "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-frontmatter.sh\""
-  }]
-}
-```
+## 5. 권한 설정
 
-Edit이나 Write 도구가 실행될 때마다 자동으로 `check-frontmatter.sh`를 실행한다. `_posts/*.md` 파일에 YAML front matter(`---`)가 없으면 exit 2로 경고한다. Jekyll은 front matter가 없으면 마크다운을 처리하지 않는다. 그래서 이 검증이 필요하다.
-
-### Stop 훅 — 빌드 검증
-
-```json
-{
-  "hooks": [{
-    "type": "command",
-    "command": "cd \"$CLAUDE_PROJECT_DIR\" && bundle exec jekyll build > /dev/null 2>&1 || { echo 'Jekyll 빌드 실패' >&2; exit 2; }"
-  }]
-}
-```
-
-Claude Code 세션이 종료될 때 Jekyll 빌드를 실행한다. 빌드가 실패하면 exit 2를 반환해서 세션 종료를 차단한다. 깨진 상태로 작업을 끝내는 것을 방지하는 마지막 안전망이다.
-
----
-
-## 5. 권한 설정 — 허용과 차단
-
-settings.json의 permissions 섹션으로 Claude Code가 실행할 수 있는 명령을 제한했다.
-
-**허용 목록 (8개):**
-- `bundle exec *` — Jekyll 빌드/서브
-- `git status`, `git add *`, `git commit *`, `git diff *`, `git log *` — Git 기본 작업
-- `WebSearch` — 웹 검색
-
-**차단 목록 (3개):**
-- `rm -rf *` — 대량 삭제
-- `git push --force *` — 강제 푸시
-- `git reset --hard *` — 하드 리셋
-
-차단 목록은 복구 불가능한 작업 위주로 구성했다. 전체 파일 삭제, 커밋 히스토리 덮어쓰기를 원천 차단한다.
-
----
+초기에는 빌드와 Git 상태 확인 등 자주 쓰는 명령을 허용 목록에 넣었다. 대량 삭제와 강제 푸시 등은 차단했다. 명령 패턴만으로 모든 실행 경로를 통제하기는 어렵다. ([권한 설정 문서](https://code.claude.com/docs/en/permissions))
 
 ## 6. 실패 추적 — 점진적 개선 루프
 
@@ -205,29 +151,11 @@ settings.json의 permissions 섹션으로 Claude Code가 실행할 수 있는 �
 
 ---
 
-## 워크플로우 요약
-
-전체 파이프라인은 4단계다.
-
-```
-/research [키워드]     리서치 (Tier 1-2 소스만)
-        ↓
-/write-post [주제]     작성 (규칙 3개 적용)
-        ↓
-/review-post [파일]    검증 (읽기 전용, 5개 항목)
-        ↓
-/publish               발행 (빌드 검증 → 커밋)
-```
-
-각 단계마다 품질 게이트가 있다. 리서치에서 Tier 3 소스를 걸러내고, 작성에서 블랙리스트를 적용하고, 검증에서 누락을 잡고, 발행에서 빌드를 확인한다.
-
----
-
 ## 배운 점
 
 하네스를 만들면서 느낀 3가지:
 
-1. **규칙은 구체적일수록 작동한다.** "좋은 글을 써라"는 규칙은 무의미하다. "혁신적인 사용 금지"처럼 단어 단위로 지정해야 AI가 따른다.
+1. **규칙은 구체적일수록 작동한다.** "좋은 글을 써라"는 규칙은 무의미하다. "근거 없는 최상급 표현 금지"처럼 단어 단위로 지정해야 AI가 따른다.
 
 2. **권한 분리가 품질을 만든다.** writer에게 검증을, reviewer에게 수정 권한을 주면 역할이 무너진다. 도구 접근 제한이 가장 확실한 역할 분리다.
 
@@ -240,36 +168,6 @@ settings.json의 permissions 섹션으로 Claude Code가 실행할 수 있는 �
 ## 2026-04-06 업데이트 — 자동 발행 시스템으로 확장
 
 초기 구축 이후 4일간 하네스를 운영하면서 구조가 확장되었다. 규칙 3개 → 4개, 스킬 4개 → 7개, 데이터 파일 0개 → 3개로 늘었다. 변경 내역을 정리한다.
-
-### 현재 파일 구조
-
-```
-.claude/
-├── settings.json
-├── rules/                 # 4개 (+1)
-│   ├── tone.md
-│   ├── blacklist.md
-│   ├── source-policy.md
-│   └── topic-policy.md    ← 신규
-├── skills/                # 7개 (+3)
-│   ├── write-post/
-│   ├── review-post/
-│   ├── research/
-│   ├── publish/
-│   ├── auto-publish/      ← 신규
-│   ├── repo-retrospect/   ← 신규
-│   └── setup-schedules/   ← 신규
-├── agents/
-│   ├── writer.md
-│   └── reviewer.md
-└── hooks/
-    └── check-frontmatter.sh
-
-_data/                     # 데이터 인프라 (+3)
-├── topic-history.yml      ← 신규
-├── seed-keywords.yml      ← 신규
-└── repo-tracker.yml       ← 신규
-```
 
 ### 규칙 추가: topic-policy.md
 
@@ -312,7 +210,7 @@ GitHub API로 dorec9의 public 레포를 조회하고, `_data/repo-tracker.yml`�
 | business-economy | 12:53 | 평일 |
 | project-retrospect | 14:37 | 월요일 |
 
-각 job 사이에 1시간 이상 간격을 둬서 git 충돌을 방지한다. 정각(:00, :30)은 의도적으로 피했다. Claude Code REPL이 tmux에서 상시 실행 중이어야 cron이 동작한다.
+작업 사이에 1시간 이상 간격을 둬 Git 충돌 가능성을 줄였다. 정각(:00, :30)은 의도적으로 피했다. 당시에는 Claude Code 세션을 tmux에서 계속 실행해야 했다.
 
 ### 데이터 인프라 3개
 
@@ -330,14 +228,12 @@ front matter에 `mermaid: true`, `chart: true`, `math: true` 옵션을 추가했
 
 ### 권한 모델 변경
 
-초기에는 허용 목록(allow list) 8개를 지정했다. auto-publish 파이프라인이 추가되면서 git push, Skill 호출 등 더 많은 도구가 필요해졌다. 허용 목록을 유지하면 새 기능을 추가할 때마다 목록을 수정해야 한다.
-
-`bypassPermissions` 모드로 전환하고, 차단 목록 3개만 유지하는 방식으로 바꿨다. `rm -rf`, `git push --force`, `git reset --hard`만 차단한다. 나머지는 전부 허용한다.
+자동 발행에 필요한 도구가 늘면서 당시에는 권한 확인을 건너뛰는 방식으로 전환했다. 이 설정은 예상하지 못한 명령까지 실행할 수 있어 작업 범위와 접근 권한을 제한해야 한다.
 
 ### 4일간 운영 결과
 
 - 발행 포스트: 24개 (6개 카테고리)
-- 리뷰 1차 통과: 거의 없음. 24개 중 1차에서 바로 합격한 건은 2-3건 수준이다
+- 첫 검토에서 통과한 글은 24편 중 2~3편이었다.
 - 빌드 실패로 중단: 0건
 
 리뷰 불합격 사유는 링크 텍스트 규칙 위반(source-policy), 빈 수식어 사용(blacklist), 1인칭 관점 부재(tone) 순이었다. 이 패턴이 반복되어 writer 에이전트 프롬프트에 블랙리스트 항목과 1인칭 시점 강조 문구를 추가했다.

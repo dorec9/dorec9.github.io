@@ -274,3 +274,24 @@ figure.highlight:hover .code-copy-btn {
 html[data-ab-exp1="B"] .archive__item-excerpt {
   display: none;
 }
+
+// 모바일에서 넓은 표와 코드가 본문 전체를 밀어내지 않도록 한다.
+@media (max-width: 767px) {
+  #main, #main .page, #main .page__inner-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .page__content {
+    overflow-wrap: anywhere;
+
+    table, pre, .highlight {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      display: block;
+    }
+  }
+}

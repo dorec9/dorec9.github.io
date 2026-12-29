@@ -6,21 +6,15 @@ tags: [Ubuntu, Ghostty, tmux, Claude-Code, 환경구축]
 excerpt: "블로그 자동화 하네스를 위한 개발 환경을 Ghostty, tmux, Claude Code 조합으로 세팅한 과정을 정리했다."
 ---
 
-## 왜 이 조합인가
+Ubuntu 24.04 데스크톱에서 블로그 작업을 시작하고, 터미널 창을 닫은 뒤에도 같은 작업 화면으로 돌아오는 것이 목표였다. 세 도구 중 작업을 유지하는 역할은 tmux가 맡는다.
 
-블로그 자동화 하네스 시스템을 구축하기 위해 개발 환경부터 세팅했다.
-선택한 도구 3가지와 선택 이유:
+| 도구 | 역할 |
+|---|---|
+| Ghostty | 터미널 창과 탭 표시 |
+| tmux | 작업 세션 유지와 화면 분할 |
+| Claude Code | 프로젝트 파일을 읽고 코드 작성 |
 
-| 도구 | 역할 | 선택 이유 |
-|------|------|-----------|
-| Ghostty | 터미널 에뮬레이터 | GPU 가속, 네이티브 탭/분할, 300+ 내장 테마, 하네스 엔지니어링 명명자 Mitchell Hashimoto가 직접 개발 |
-| tmux | 터미널 멀티플렉서 | 세션 유지(detach/attach), SSH 끊어져도 작업 보존, 화면 분할 |
-| Claude Code | AI 코딩 에이전트 | 터미널 기반, 프로젝트 전체 맥락 이해, CLAUDE.md/Skills/Hooks로 하네스 설계 가능 |
-
-Ghostty는 로컬 터미널 환경, tmux는 세션 관리와 화면 분할, Claude Code는 AI 에이전트.
-세 도구가 각자 역할이 달라서 경쟁이 아니라 보완 관계다.
-
----
+원격 서버에 접속한다면 작업을 이어갈 서버에서 tmux를 시작한다. 서버가 재부팅되면 세션도 끝난다.
 
 ## 1. 사전 준비
 
@@ -41,24 +35,14 @@ git --version    # 2.43.0
 
 ## 2. Ghostty 설치
 
-### 설치 방법 선택
+Ubuntu 24.04용 사전 빌드 패키지는 커뮤니티가 관리한다. 나는 당시 PPA를 사용했다. 설치할 때는 [Ghostty 배포 안내](https://ghostty.org/docs/install/binary)에서 Ubuntu 버전에 맞는 패키지를 확인한다.
 
-Ghostty는 공식 사전 빌드 바이너리를 macOS에만 제공한다.
-Ubuntu에서는 4가지 방법이 있는데, 커뮤니티 PPA가 가장 편리하다.
-
-| 방법 | 장점 | 단점 |
-|------|------|------|
-| **PPA (선택)** | apt로 자동 업데이트, 3줄 설치 | 커뮤니티 관리 |
-| Snap | 간편 | Nvidia 환경에서 시작 느림 보고 있음 |
-| AppImage | 범용 | 자동 업데이트 없음 |
-| 소스 빌드 | 최신 버전 | Zig 0.15.2 필요, 복잡 |
-
-### 설치 실행
+[Ubuntu용 배포 페이지](https://github.com/mkasberg/ghostty-ubuntu/releases)에서 24.04와 CPU 아키텍처에 맞는 .deb 파일을 내려받는다. 다운로드한 폴더에서 아래 명령의 파일명을 실제 이름으로 바꾼다.
 
 ```bash
-sudo add-apt-repository ppa:mkasberg/ghostty-ubuntu
-sudo apt update
-sudo apt install ghostty
+dpkg --print-architecture
+sudo apt install ./ghostty-package.deb
+ghostty +version
 ```
 
 ### 설정 파일 생성
@@ -67,10 +51,10 @@ Ghostty는 제로 설정 철학이라 설정 파일 없이도 동작하지만, �
 
 ```bash
 mkdir -p ~/.config/ghostty
-nano ~/.config/ghostty/config
+nano ~/.config/ghostty/config.ghostty
 ```
 
-파일 이름이 `config`다. 확장자 없음.
+Ghostty 1.2.3부터 기본 파일명은 `config.ghostty`다. 이전 버전은 `config`를 쓴다. 기존 설정이 있으면 해당 파일을 먼저 확인한다. ([Ghostty 설정 경로](https://ghostty.org/docs/config))
 
 ```ini
 # 창 테마 (다크 모드)
@@ -95,15 +79,7 @@ split-divider-color = #ff6600
 ghostty +show-config 2>&1 | head -20
 ```
 
-**주의:** 설정 변경 후 반드시 Ghostty 창에서 확인해야 한다.
-기존 GNOME Terminal에서는 아무리 바꿔도 변화가 없다.
-
-```bash
-# 지금 어떤 터미널인지 확인
-echo $TERM
-# xterm-ghostty → Ghostty
-# xterm-256color → GNOME Terminal 등 다른 터미널
-```
+설정 변경 후 Ghostty 창에서 다시 불러온다. tmux 안에서는 터미널 종류를 나타내는 TERM 값이 바뀔 수 있다.
 
 ### 유용한 CLI 명령어
 
@@ -131,7 +107,7 @@ ghostty +show-config --default --docs  # 모든 설정 옵션 + 설명
 
 ### 설치
 
-Ubuntu 24.04 공식 저장소에 포함되어 있어서 한 줄이면 된다.
+Ubuntu 24.04 공식 저장소에서 설치한다. ([tmux 시작 가이드](https://github.com/tmux/tmux/wiki/Getting-Started))
 
 ```bash
 sudo apt install tmux -y
@@ -142,7 +118,7 @@ tmux -V   # tmux 3.4
 
 복사/붙여넣기 편의성과 직관적인 키바인딩에 초점을 맞췄다.
 
-시스템 클립보드 연동을 위해 xclip 먼저 설치:
+아래 복사 설정은 X11과 xclip을 기준으로 한다. Wayland 환경에서는 클립보드 연동이 다를 수 있다.
 
 ```bash
 sudo apt install xclip -y
@@ -173,7 +149,7 @@ bind -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel "xclip 
 bind -T copy-mode-vi v send-keys -X begin-selection
 bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "xclip -selection clipboard"
 
-# Ctrl+v로 붙여넣기
+# Ctrl+a를 누른 뒤 Ctrl+v로 붙여넣기
 bind C-v run "xclip -selection clipboard -o | tmux load-buffer - && tmux paste-buffer"
 
 # ── 화면 분할 (직관적) ──
@@ -202,11 +178,10 @@ set -s extended-keys on
 set -s extended-keys-format csi-u
 ```
 
-설정 적용:
+실행 중인 tmux 세션이 있으면 서버를 종료하지 않고 설정을 다시 읽는다. 처음 시작하는 경우에는 아래 대신 다음 섹션의 세션 생성 명령을 실행한다.
 
 ```bash
-tmux kill-server
-tmux
+tmux source-file ~/.tmux.conf
 ```
 
 ### 복사/붙여넣기 사용법
@@ -234,7 +209,7 @@ tmux 안에서 복사한 내용을 브라우저 등 외부 앱에 Ctrl+V로 붙�
 
 ### 설치
 
-2026년 기준, Anthropic 공식 권장은 네이티브 인스톨러다.
+[Claude Code 설치 안내](https://code.claude.com/docs/en/setup)에서 Linux용 네이티브 설치 방법을 확인했다.
 Node.js 의존성 없이 단일 명령으로 설치되고, 자동 업데이트가 내장되어 있다.
 
 ```bash
@@ -250,7 +225,7 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
 확인:
 
 ```bash
-claude --version   # 2.1.90 (Claude Code)
+claude --version
 ```
 
 ### 로그인
@@ -260,7 +235,7 @@ claude
 ```
 
 처음 실행하면 브라우저가 열리면서 Anthropic 로그인 화면이 나온다.
-Pro, Max, Teams, Enterprise 중 하나의 유료 플랜이 필요하다.
+사용 중인 계정이나 조직에서 제공하는 인증 방식을 선택한다.
 
 ### 진단
 
@@ -268,28 +243,14 @@ Pro, Max, Teams, Enterprise 중 하나의 유료 플랜이 필요하다.
 claude doctor
 ```
 
-정상 출력:
-
-```
-Diagnostics
-  └ Currently running: native (2.1.90)
-  └ Config install method: native
-  └ Search: OK (bundled)
-Updates
-  └ Auto-updates: enabled
-```
-
-**주의:** `claude doctor`는 Claude Code 세션 밖에서 실행해야 한다.
-세션 안에서는 동작하지 않으므로, `/exit`으로 나간 후 일반 터미널에서 실행.
+설치 방식과 업데이트 상태를 확인한다. 명령을 찾지 못하면 새 터미널에서 PATH를 점검한다.
 
 ### 프로젝트 초기화
 
 ```bash
 mkdir -p ~/blog-harness
 cd ~/blog-harness
-git init
-git branch -m main
-git config --global init.defaultBranch main
+git init -b main
 ```
 
 ### CLAUDE.md 생성
@@ -352,10 +313,6 @@ tmux attach -t harness
 
 ---
 
-## 다음 단계
+## 세션 복귀 확인
 
-환경 구축이 완료되었다. 다음은:
-
-- GitHub Pages + Jekyll 블로그 초기 세팅 (minimal-mistakes 테마, air 스킨)
-- 6개 카테고리 페이지 생성
-- 첫 번째 포스트 발행
+터미널을 닫기 전에 Ctrl+a를 누르고 d를 눌러 세션을 분리한다. 새 창에서 `tmux ls`로 harness 세션을 확인한 뒤 다시 연결한다. 두 화면과 작업 디렉터리가 그대로 보이면 블로그 초기 설정을 이어갈 수 있다.
