@@ -1,4 +1,8 @@
 planning-insight:
+  - slug: "api-compatibility-deprecation-sunset-planning"
+    date: "2026-12-29"
+    title: "API 변경·종료 계획 — 하위호환성·Deprecation·Sunset의 구분"
+    keywords: [API기획, 하위호환성, API수명주기, Deprecation, Sunset, 변경관리]
   - slug: "data-migration-cutover-reconciliation-rollback"
     date: "2026-12-15"
     title: "데이터 이관 전환 판단 — 대사·승인·되돌리기 기준을 정하는 법"
