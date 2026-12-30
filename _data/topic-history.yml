@@ -77,6 +77,10 @@ planning-insight:
     keywords: [RFP, 제안요청서, 요구사항정의, 벤더선정, 제안평가, 공공SW사업, IT기획]
 
 data-statistics:
+  - slug: "customer-group-validation-split"
+    date: "2026-12-30"
+    title: "행 1,000개가 고객 1,000명은 아니다 — 고객 단위로 검증 데이터를 나누는 이유"
+    keywords: [고객단위검증, 그룹교차검증, GroupKFold, 시간분할, 반복관측]
   - slug: "probability-calibration-curve-brier-score"
     date: "2026-12-16"
     title: "분류 모델의 예측확률 점검 — 보정곡선과 Brier 점수를 함께 읽기"
