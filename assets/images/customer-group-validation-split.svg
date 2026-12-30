@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="640" viewBox="0 0 760 640" role="img" aria-labelledby="title desc">
+<title id="title">행 단위와 고객 단위 분할의 차이</title>
+<desc id="desc">같은 8개 가상 구매 기록을 분할했다. 행 단위 학습은 A1 B1 C1 D1, 검증은 A2 B2 C2 D2로 중복 고객 4명. 고객 단위 학습은 A1 A2 D1 D2, 검증은 B1 B2 C1 C2로 중복 고객 0명.</desc>
+<rect width="760" height="640" rx="24" fill="#f8faf9"/>
+<text x="36" y="45" font-size="31" font-weight="700" fill="#21352e" text-anchor="start" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">같은 8행, 다른 검증 대상</text>
+<text x="36" y="78" font-size="19" font-weight="500" fill="#536960" text-anchor="start" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">고객별로 같은 색 · A1과 A2는 고객 A의 구매 기록</text>
+<rect x="28" y="101" width="704" height="242" rx="16" fill="#ffffff" stroke="#dce5df" stroke-width="1.5"/>
+<text x="52" y="141" font-size="26" font-weight="700" fill="#21352e" text-anchor="start" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">01  행 단위 분할</text>
+<text x="52" y="170" font-size="18" font-weight="500" fill="#536960" text-anchor="start" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">각 고객의 두 기록을 양쪽에 나눈 예</text>
+<text x="68" y="209" font-size="19" font-weight="700" fill="#21352e" text-anchor="start" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">학습 데이터</text>
+<text x="407" y="209" font-size="19" font-weight="700" fill="#21352e" text-anchor="start" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">검증 데이터</text>
+<path d="M380 193 V278" stroke="#c7d3cb" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="68" y="221" width="68" height="54" rx="9" fill="#d6e9dd" stroke="none" stroke-width="1.5"/>
+<text x="102" y="256" font-size="25" font-weight="700" fill="#22583a" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">A1</text>
+<rect x="147" y="221" width="68" height="54" rx="9" fill="#dfebf5" stroke="none" stroke-width="1.5"/>
+<text x="181" y="256" font-size="25" font-weight="700" fill="#27547c" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">B1</text>
+<rect x="226" y="221" width="68" height="54" rx="9" fill="#f9e9cf" stroke="none" stroke-width="1.5"/>
+<text x="260" y="256" font-size="25" font-weight="700" fill="#81501d" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">C1</text>
+<rect x="305" y="221" width="68" height="54" rx="9" fill="#e8e0f2" stroke="none" stroke-width="1.5"/>
+<text x="339" y="256" font-size="25" font-weight="700" fill="#674982" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">D1</text>
+<rect x="407" y="221" width="68" height="54" rx="9" fill="#d6e9dd" stroke="none" stroke-width="1.5"/>
+<text x="441" y="256" font-size="25" font-weight="700" fill="#22583a" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">A2</text>
+<rect x="486" y="221" width="68" height="54" rx="9" fill="#dfebf5" stroke="none" stroke-width="1.5"/>
+<text x="520" y="256" font-size="25" font-weight="700" fill="#27547c" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">B2</text>
+<rect x="565" y="221" width="68" height="54" rx="9" fill="#f9e9cf" stroke="none" stroke-width="1.5"/>
+<text x="599" y="256" font-size="25" font-weight="700" fill="#81501d" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">C2</text>
+<rect x="644" y="221" width="68" height="54" rx="9" fill="#e8e0f2" stroke="none" stroke-width="1.5"/>
+<text x="678" y="256" font-size="25" font-weight="700" fill="#674982" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">D2</text>
+<rect x="52" y="288" width="197" height="36" rx="18" fill="#f8e3dd" stroke="none" stroke-width="1.5"/>
+<text x="150.5" y="313" font-size="20" font-weight="700" fill="#913f2e" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">겹치는 고객 4명</text>
+<text x="268" y="313" font-size="19" font-weight="500" fill="#445950" text-anchor="start" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">검증에 등장하는 고객을 학습에서도 봄</text>
+<rect x="28" y="357" width="704" height="242" rx="16" fill="#ffffff" stroke="#dce5df" stroke-width="1.5"/>
+<text x="52" y="397" font-size="26" font-weight="700" fill="#21352e" text-anchor="start" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">02  고객 단위 분할</text>
+<text x="52" y="426" font-size="18" font-weight="500" fill="#536960" text-anchor="start" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">고객의 모든 기록을 한쪽에만 배정</text>
+<text x="68" y="465" font-size="19" font-weight="700" fill="#21352e" text-anchor="start" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">학습 데이터</text>
+<text x="407" y="465" font-size="19" font-weight="700" fill="#21352e" text-anchor="start" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">검증 데이터</text>
+<path d="M380 449 V534" stroke="#c7d3cb" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="68" y="477" width="68" height="54" rx="9" fill="#d6e9dd" stroke="none" stroke-width="1.5"/>
+<text x="102" y="512" font-size="25" font-weight="700" fill="#22583a" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">A1</text>
+<rect x="147" y="477" width="68" height="54" rx="9" fill="#d6e9dd" stroke="none" stroke-width="1.5"/>
+<text x="181" y="512" font-size="25" font-weight="700" fill="#22583a" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">A2</text>
+<rect x="226" y="477" width="68" height="54" rx="9" fill="#e8e0f2" stroke="none" stroke-width="1.5"/>
+<text x="260" y="512" font-size="25" font-weight="700" fill="#674982" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">D1</text>
+<rect x="305" y="477" width="68" height="54" rx="9" fill="#e8e0f2" stroke="none" stroke-width="1.5"/>
+<text x="339" y="512" font-size="25" font-weight="700" fill="#674982" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">D2</text>
+<rect x="407" y="477" width="68" height="54" rx="9" fill="#dfebf5" stroke="none" stroke-width="1.5"/>
+<text x="441" y="512" font-size="25" font-weight="700" fill="#27547c" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">B1</text>
+<rect x="486" y="477" width="68" height="54" rx="9" fill="#dfebf5" stroke="none" stroke-width="1.5"/>
+<text x="520" y="512" font-size="25" font-weight="700" fill="#27547c" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">B2</text>
+<rect x="565" y="477" width="68" height="54" rx="9" fill="#f9e9cf" stroke="none" stroke-width="1.5"/>
+<text x="599" y="512" font-size="25" font-weight="700" fill="#81501d" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">C1</text>
+<rect x="644" y="477" width="68" height="54" rx="9" fill="#f9e9cf" stroke="none" stroke-width="1.5"/>
+<text x="678" y="512" font-size="25" font-weight="700" fill="#81501d" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">C2</text>
+<rect x="52" y="544" width="197" height="36" rx="18" fill="#dcece2" stroke="none" stroke-width="1.5"/>
+<text x="150.5" y="569" font-size="20" font-weight="700" fill="#245b3c" text-anchor="middle" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">겹치는 고객 0명</text>
+<text x="268" y="569" font-size="19" font-weight="500" fill="#445950" text-anchor="start" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">학습에서 보지 못한 고객을 검증</text>
+<text x="36" y="625" font-size="17" font-weight="500" fill="#536960" text-anchor="start" font-family="Noto Sans KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">설명용 가상 데이터 · 두 방식 모두 학습 4행 / 검증 4행</text>
+</svg>
