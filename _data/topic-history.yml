@@ -159,6 +159,10 @@ data-statistics:
     keywords: [인과추론, 준실험, 이중차분법, 성향점수매칭, 합성통제법, 데이터분석]
 
 trend-research:
+  - slug: "parquet-iceberg-table-snapshots"
+    date: "2026-12-31"
+    title: "Parquet 파일만으로 테이블이 되는가 — Iceberg의 스냅샷이 필요한 순간"
+    keywords: [Parquet, Iceberg, 데이터레이크, 스냅샷, 데이터엔지니어링, 재현성]
   - slug: "software-supply-chain-sbom-signature-provenance"
     date: "2026-12-17"
     title: "소프트웨어 공급망 검토 — SBOM·서명·빌드 출처를 함께 읽는 기준"
